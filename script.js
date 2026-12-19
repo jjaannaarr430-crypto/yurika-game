@@ -50,7 +50,7 @@ const specialCells = {
   36: "double",
   38: "portal",
   44: "trap",
-  48: "finish"
+  46: "finish"
 };
 
 const cellLabels = {
@@ -67,7 +67,7 @@ const cellLabels = {
   36: "مزدوج",
   38: "بوابة",
   44: "فخ",
-  48: "النهاية"
+  46: "النهاية"
 };
 
 const zoneDescriptions = {
@@ -313,8 +313,8 @@ function renderBoard() {
   boardGrid.innerHTML = "";
   if (center) boardGrid.appendChild(center);
 
-  for (let i = 1; i <= 48; i++) {
-    const type = specialCells[i] || (i >= 41 && i <= 47 ? "golden" : "normal");
+  for (let i = 1; i <= 46; i++) {
+    const type = specialCells[i] || (i >= 41 && i <= 45 ? "golden" : "normal");
     const cell = document.createElement("div");
     cell.className = `cell ${type}`;
 
@@ -642,11 +642,11 @@ checkEqBtn.addEventListener("click", async () => {
     return;
   }
 
-  let nextPos = Math.min(48, current.pos + calc.value);
+  let nextPos = Math.min(46, current.pos + calc.value);
   let extraMsg = "";
 
   if (specialCells[nextPos] === "eureka") {
-    nextPos = Math.min(48, nextPos + 3);
+    nextPos = Math.min(46, nextPos + 3);
     extraMsg = " + يوريكا (3 خانات إضافية)!";
   } else if (specialCells[nextPos] === "trap") {
     await drawPunishment("وقفتِ على فخ");
@@ -657,7 +657,7 @@ checkEqBtn.addEventListener("click", async () => {
 
   current.pos = nextPos;
   eqResult.textContent = `ممتاز! الناتج ${calc.value}، تحرك ${current.name} إلى الخانة ${nextPos}${extraMsg}`;
-  if (nextPos === 48) {
+  if (nextPos === 46) {
     statusEl.textContent = `🏆 مبروك! ${current.name} وصل إلى النهاية وفاز!`;
   }
 

@@ -84,15 +84,19 @@ const zoneDescriptions = {
 // إطار 15x10 متصل (48 خانة تبدأ بـ 1 وتنتهي بـ 48)
 const ringCoords = (() => {
   const exact = [];
-  for (let c = 15; c >= 2; c--) exact.push([10, c]);
+  // يبدأ من أسفل يسار [10, 1] ويلف عكس عقارب الساعة حول الإطار وينتهي عند [10, 2] بجانبها
   for (let r = 10; r >= 2; r--) exact.push([r, 1]);
-  for (let c = 1; c <= 14; c++) exact.push([1, c]);
-  for (let r = 1; r <= 9; r++) exact.push([r, 15]);
+  for (let c = 2; c <= 15; c++) exact.push([1, c]);
+  for (let r = 2; r <= 10; r++) exact.push([r, 15]);
+  for (let c = 14; c >= 2; c--) exact.push([10, c]);
 
   const coords = {};
   for (let i = 1; i <= 48; i++) coords[i] = exact[i - 1];
   return coords;
 })();
+
+  
+
 
 const playerColors = ["#e87a90", "#4299e1", "#9f7aea", "#38b2ac"];
 

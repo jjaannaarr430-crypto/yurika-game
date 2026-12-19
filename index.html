@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>يوريكا</title>
+</head>
+<body>
+
+  <header>
+    <h1>يوريكا</h1>
+    <div id="roomBadge" class="room-badge hidden">
+      <span>كود الغرفة: <strong id="roomCodeText"></strong></span>
+      <button id="copyRoomBtn" type="button" class="mini-btn">نسخ</button>
+      <span id="syncModeText" class="sync-pill">محلي</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- شاشة الغرف -->
+    <section id="lobbySection" class="lobby-section">
+      <div class="lobby-row">
+        <input id="playerNameInput" type="text" placeholder="اكتبي اسمك" maxlength="16">
+        <select id="playerCountSelect">
+          <option value="2">2 لاعبين</option>
+          <option value="3">3 لاعبين</option>
+          <option value="4" selected>4 لاعبين</option>
+        </select>
+      </div>
+
+      <div class="lobby-actions">
+        <button id="createRoomBtn" type="button">بدء لعبة</button>
+        <div class="join-box">
+          <input id="joinCodeInput" type="text" placeholder="أدخلي الكود (مثال: EUR-482)" maxlength="10">
+          <button id="joinRoomBtn" type="button" class="secondary-btn">دخول</button>
+        </div>
+      </div>
+
+      <p id="lobbyStatus" class="status-text">أنشئي غرفة جديدة أو ادخلي بكود الغرفة.</p>
+    </section>
+
+    <!-- منطقة اللعبة -->
+    <section id="gameSection" class="game-section hidden">
+      <div class="players-bar" id="playersBar"></div>
+
+      <div class="turn-banner">
+        <div>
+          <strong id="turnLabel">دور اللاعب</strong>
+          <div id="secretNumbersArea" class="cards compact"></div>
+        </div>
+        <button id="drawSecretBtn" type="button" class="mini-btn">سحب 3 أرقام</button>
+      </div>
+
+      <p id="status" class="status-text">جاهزة للبدء ✨</p>
+
+      <!-- لوح اللعبة 48 خانة (إطار متصل تبدأ فيه 1 وتنتهي بـ 48 جنبها) -->
+      <div class="board-wrapper">
+        <div id="boardGrid" class="board-grid">
+          <div class="board-center">
+            <div class="board-diamond">
+              <div class="board-title">يوريكا</div>
+            </div>
+            <div class="legend" role="group" aria-label="خصائص خانات اللوح">
+              <button type="button" class="tag start" data-type="start">بداية</button>
+              <button type="button" class="tag trap" data-type="trap">فخ</button>
+              <button type="button" class="tag eureka" data-type="eureka">يوريكا</button>
+              <button type="button" class="tag double" data-type="double">مزدوج</button>
+              <button type="button" class="tag portal" data-type="portal">بوابة</button>
+              <button type="button" class="tag rest" data-type="rest">استراحة</button>
+              <button type="button" class="tag golden" data-type="golden">منطقة يوريكا</button>
+              <button type="button" class="tag finish" data-type="finish">النهاية</button>
+            </div>
+            <div id="legendInfo" class="legend-info hidden" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- بطاقات اللعب والعقاب -->
+      <div class="cards-row">
+        <button id="playCardBtn" type="button" class="play-btn">اسحبي بطاقة لعب</button>
+        <button id="punishmentBtn" type="button" class="punishment-btn">اسحبي بطاقة عقاب</button>
+      </div>
+
+      <div id="playCardArea" class="play-card hidden">
+        <p id="playCondition" class="condition"></p>
+        <p id="playBonus" class="bonus"></p>
+      </div>
+
+      <div id="punishmentArea" class="punishment-card hidden">
+        <p id="punishmentTitle" class="punishment-title"></p>
+        <p id="punishmentDesc" class="punishment-desc"></p>
+      </div>
+
+      <hr class="divider">
+
+      <!-- المؤقت -->
+      <div class="timer-section">
+        <div id="timerDisplay" class="timer-display">00</div>
+        <div class="timer-buttons">
+          <button type="button" class="timer-btn" onclick="startTimer(15)">دخول (15ث)</button>
+          <button type="button" class="timer-btn" onclick="startTimer(20)">يوريكا (20ث)</button>
+          <button type="button" class="timer-btn" onclick="startTimer(30)">دور عادي (30ث)</button>
+          <button type="button" class="timer-btn stop-btn" onclick="stopTimer()">إيقاف</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- التحقق من المعادلة -->
+      <div class="eq-box">
+        <input id="eqInput" type="text" placeholder="اكتبي معادلتك (مثال: 8 - (5 - 3))" autocomplete="off">
+        <div class="eq-actions">
+          <button id="checkEqBtn" type="button">تحقق وتحريك</button>
+          <button id="nextTurnBtn" type="button" class="secondary-btn">إنهاء الدور</button>
+          <button id="endGameBtn" type="button" class="end-game-btn">إنهاء لعبة</button>
+        </div>
+        <p id="eqResult" class="eq-result"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

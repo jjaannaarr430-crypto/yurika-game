@@ -81,19 +81,19 @@ const zoneDescriptions = {
   finish: { title: "النهاية", desc: "أول من يصل إليها بحجره الوحيد يفوز." }
 };
 
-// إطار 15x10 متصل (48 خانة تبدأ بـ 1 وتنتهي بـ 48)
-const ringCoords = (() => {
-  const exact = [];
-  // يبدأ من أسفل يسار [10, 1] ويلف عكس عقارب الساعة حول الإطار وينتهي عند [10, 2] بجانبها
-  for (let r = 10; r >= 2; r--) exact.push([r, 1]);
-  for (let c = 2; c <= 15; c++) exact.push([1, c]);
-  for (let r = 2; r <= 10; r++) exact.push([r, 15]);
-  for (let c = 14; c >= 2; c--) exact.push([10, c]);
+  // متصل (46 خانة تبدأ بـ 1 وتنتهي بـ 46) إطار 10x15
+  const ringCoords = (() => {
+    const coords = {};
+    let idx = 1;
 
-  const coords = {};
-  for (let i = 1; i <= 48; i++) coords[i] = exact[i - 1];
-  return coords;
-})();
+    for (let r = 10; r >= 2; r--) coords[idx++] = [r, 15];
+    for (let c = 15; c >= 2; c--) coords[idx++] = [1, c];
+    for (let r = 1; r <= 10; r++) coords[idx++] = [r, 1];
+    for (let c = 2; c <= 13; c++) coords[idx++] = [10, c];
+
+    coords[46] = [10, 14];
+    return coords;
+  })();
 
   
 
